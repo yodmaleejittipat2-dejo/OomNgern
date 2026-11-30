@@ -129,6 +129,20 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
 .preview b{font-size:17px}
 .gap{height:16px}
 
+/* update */
+#updMask{z-index:15}
+.upd-hero{width:74px;height:74px;border-radius:24px;margin:4px auto 12px;display:block;box-shadow:0 10px 24px rgba(11,143,108,.3)}
+.upd-ver{display:inline-block;background:var(--soft);color:var(--g2);font-weight:700;border-radius:30px;padding:4px 12px;font-size:13.5px}
+.upd-notes{background:#F6F8FC;border-radius:16px;padding:14px;margin-top:14px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;max-height:30vh;overflow:auto}
+.upd-notes b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.bar{height:12px;border-radius:12px;background:#E9EDF4;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),#2FD39F);border-radius:12px;transition:width .2s}
+.upd-status{text-align:center;color:var(--muted);font-size:14px;margin-top:10px;min-height:22px}
+.about{display:flex;align-items:center;gap:12px}
+.about img{width:46px;height:46px;border-radius:14px}
+.about div{flex:1;font-size:14.5px}.about small{display:block;color:var(--muted);font-size:12.5px}
+.about button{background:#EEF1F7;color:var(--ink);font-weight:700;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.newdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:middle}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -223,6 +237,11 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
     </div>
     <div class="gap"></div>
     <button class="btn ghost" id="testBtn">🔔 ทดสอบการแจ้งเตือน</button>
+    <div class="card about">
+      <img src="icon.png" alt="">
+      <div>แอปออมเงิน<small id="verText">เวอร์ชัน -</small></div>
+      <button id="chkUpd">ตรวจสอบอัปเดต</button>
+    </div>
   </section>
 
   <!-- history -->
@@ -279,6 +298,25 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
     <button class="btn green" id="aSave">บันทึก</button>
     <div style="height:10px"></div>
     <button class="btn ghost" id="aCancel">ยกเลิก</button>
+  </div>
+</div>
+
+<!-- update sheet -->
+<div class="mask" id="updMask">
+  <div class="sheet" style="text-align:center">
+    <div class="grab"></div>
+    <img class="upd-hero" src="icon.png" alt="">
+    <h2>มีเวอร์ชันใหม่! 🎉</h2>
+    <p class="lead" style="margin:6px 0 0"><span class="upd-ver" id="updVer"></span></p>
+    <div class="upd-notes" style="text-align:left"><b>มีอะไรใหม่</b><span id="updNotes"></span></div>
+    <div id="updProg" style="display:none">
+      <div class="bar"><i id="updBar"></i></div>
+    </div>
+    <div class="upd-status" id="updStatus"></div>
+    <button class="btn green" id="updGo">อัปเดตเลย</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="updLater">ไว้ทีหลัง</button>
+    <p style="color:var(--muted);font-size:12.5px;margin:12px 0 0">ข้อมูลการออมทั้งหมดยังอยู่ครบหลังอัปเดต</p>
   </div>
 </div>
 
@@ -489,6 +527,62 @@ function confetti(){
 }
 // called from Android when app comes back to foreground / back button
 window.onNativeResume = () => { load(); render(); if(document.querySelector("#remind.on")) renderRemind(); if(document.querySelector("#history.on")) renderHist(); };
+/* ---------- in-app update ---------- */
+let UPD = null, updManual = false;
+function updEnabled(){ try{ return !!(A && A.updateEnabled()); }catch(e){ return false; } }
+function showVersion(){
+  let v = "-"; try{ if(A) v = A.appVersion(); }catch(e){}
+  $("verText").innerHTML = "เวอร์ชัน " + v + (UPD ? '<span class="newdot"></span>มีอัปเดต' : "");
+}
+function checkUpdate(manual){
+  if(!updEnabled()){ if(manual) toast(A ? "แอปนี้ไม่ได้ build จาก GitHub จึงอัปเดตอัตโนมัติไม่ได้" : "ตรวจอัปเดตได้เมื่อติดตั้งบนมือถือ"); return; }
+  updManual = manual; if(manual) toast("กำลังตรวจสอบ...");
+  A.checkUpdate();
+}
+window.onUpdateInfo = info => {
+  if(info.status === "available"){
+    UPD = info; showVersion();
+    const snooze = S.updLater && S.updLater.code === info.code && Date.now() < S.updLater.until;
+    if(updManual || !snooze) openUpdate();
+  } else if(updManual){
+    toast(info.status === "latest" ? "✓ ใช้เวอร์ชันล่าสุดอยู่แล้ว" : (info.message || "ตรวจสอบไม่สำเร็จ"));
+  }
+  updManual = false;
+};
+function openUpdate(){
+  $("updVer").textContent = UPD.version + (UPD.size ? " · " + (UPD.size/1048576).toFixed(1) + " MB" : "");
+  $("updNotes").textContent = (UPD.notes || "ปรับปรุงแอปให้ดีขึ้น").trim();
+  $("updProg").style.display = "none"; $("updBar").style.width = "0";
+  $("updStatus").textContent = ""; $("updGo").disabled = false; $("updGo").textContent = "อัปเดตเลย";
+  $("updLater").style.display = "block";
+  $("updMask").classList.add("on");
+}
+$("updGo").onclick = () => {
+  if(!UPD) return;
+  if($("updGo").dataset.mode === "install"){ A.installUpdate(); return; }
+  $("updGo").disabled = true; $("updGo").textContent = "กำลังดาวน์โหลด...";
+  $("updProg").style.display = "block"; $("updStatus").textContent = "กำลังดาวน์โหลด 0%";
+  A.startUpdate(UPD.url);
+};
+$("updLater").onclick = () => {
+  if(UPD){ S.updLater = {code: UPD.code, until: Date.now() + 24*3600*1000}; save(); }
+  $("updMask").classList.remove("on");
+};
+window.onUpdateProgress = p => { $("updBar").style.width = p + "%"; $("updStatus").textContent = "กำลังดาวน์โหลด " + p + "%"; };
+window.onUpdateStage = st => {
+  const go = $("updGo");
+  go.disabled = false; go.dataset.mode = "install"; $("updBar").style.width = "100%";
+  if(st === "permission") $("updStatus").textContent = 'เปิด "อนุญาตจากแหล่งนี้" แล้วกดย้อนกลับมาที่แอป';
+  if(st === "denied"){ $("updStatus").textContent = "ต้องอนุญาตก่อนจึงจะติดตั้งได้"; go.textContent = "ลองอีกครั้ง"; }
+  if(st === "installing"){ $("updStatus").textContent = "กด \"อัปเดต\" ในหน้าต่างที่เด้งขึ้นมา"; go.textContent = "ติดตั้งอัปเดต"; }
+};
+window.onUpdateError = msg => {
+  $("updStatus").innerHTML = msg + (UPD && UPD.page ? '<br><a href="#" id="updWeb" style="color:var(--g2);font-weight:700">ดาวน์โหลดผ่านเบราว์เซอร์แทน</a>' : "");
+  $("updGo").disabled = false; $("updGo").textContent = "ลองอีกครั้ง"; delete $("updGo").dataset.mode;
+  if($("updWeb")) $("updWeb").onclick = e => { e.preventDefault(); A.openUrl(UPD.page); };
+};
+$("chkUpd").onclick = () => { if(UPD) openUpdate(); else checkUpdate(true); };
+
 window.onNativeBack = () => {
   const m = document.querySelector(".mask.on");
   if(m && S.goal){ m.classList.remove("on"); return true; }
@@ -497,6 +591,7 @@ window.onNativeBack = () => {
 };
 
 load(); render(); if(S.goal) show("home");
+showVersion(); setTimeout(() => checkUpdate(false), 1500);
 })();
 </script>
 </body>

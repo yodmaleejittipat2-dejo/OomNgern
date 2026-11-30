@@ -2,6 +2,13 @@ plugins {
     id 'com.android.application'
 }
 
+// Filled in automatically by the GitHub build (see .github/workflows/build-apk.yml).
+// When building on your own computer these fall back to version 1 with updates turned off.
+def buildNumber = (System.getenv('VERSION_CODE') ?: '1').toInteger()
+def updateRepo = System.getenv('UPDATE_REPO') ?: ''
+def keystoreFile = file('release.jks')
+def keystorePassword = System.getenv('KEYSTORE_PASSWORD') ?: ''
+
 android {
     namespace 'com.oomngern.app'
     compileSdk 34
@@ -10,15 +17,31 @@ android {
         applicationId 'com.oomngern.app'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+        buildConfigField 'String', 'UPDATE_REPO', "\"${updateRepo}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            // The same key must sign every version, otherwise Android refuses to install updates.
+            if (keystoreFile.exists()) {
+                storeFile keystoreFile
+                storePassword keystorePassword
+                keyAlias 'oomngern'
+                keyPassword keystorePassword
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            // signed with the debug key so the APK can be installed directly
-            signingConfig signingConfigs.debug
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
     }
 

@@ -19,8 +19,63 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import org.json.JSONObject;
+
+import java.io.File;
+
 public class MainActivity extends Activity {
     private WebView web;
+    private boolean waitingInstallPermission = false;
+
+    /** Sends update events to the web UI. */
+    private final Updater.Listener updateListener = new Updater.Listener() {
+        @Override
+        public void onResult(JSONObject info) {
+            js("window.onUpdateInfo", info.toString());
+        }
+
+        @Override
+        public void onProgress(int percent) {
+            js("window.onUpdateProgress", String.valueOf(percent));
+        }
+
+        @Override
+        public void onDownloaded() {
+            startInstall();
+        }
+
+        @Override
+        public void onError(String message) {
+            js("window.onUpdateError", JSONObject.quote(message));
+        }
+    };
+
+    private void js(String fn, String arg) {
+        if (web != null) web.evaluateJavascript(fn + " && " + fn + "(" + arg + ")", null);
+    }
+
+    private void startInstall() {
+        if (!Updater.hasDownloadedApk(this)) return;
+        if (!Updater.canInstall(this)) {
+            // Android 8+: user must allow this app to install updates (asked only once)
+            waitingInstallPermission = true;
+            js("window.onUpdateStage", "'permission'");
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Exception e) {
+                waitingInstallPermission = false;
+                js("window.onUpdateError", JSONObject.quote("เปิดหน้าตั้งค่าไม่ได้"));
+            }
+            return;
+        }
+        js("window.onUpdateStage", "'installing'");
+        try {
+            Updater.install(this);
+        } catch (Exception e) {
+            js("window.onUpdateError", JSONObject.quote("เปิดตัวติดตั้งไม่ได้"));
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -47,12 +102,24 @@ public class MainActivity extends Activity {
 
         Reminders.ensureChannel(this);
         Reminders.scheduleAll(this);
+
+        // remove an old downloaded update file (already installed)
+        File old = Updater.apkFile(this);
+        if (old.exists() && System.currentTimeMillis() - old.lastModified() > 6L * 3600 * 1000) {
+            //noinspection ResultOfMethodCallIgnored
+            old.delete();
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (web != null) web.evaluateJavascript("window.onNativeResume && window.onNativeResume()", null);
+        if (waitingInstallPermission) {
+            waitingInstallPermission = false;
+            if (Updater.canInstall(this)) startInstall();
+            else js("window.onUpdateStage", "'denied'");
+        }
     }
 
     @Override
@@ -118,6 +185,47 @@ public class MainActivity extends Activity {
                 return;
             }
             Reminders.show(MainActivity.this, 1, true);
+        }
+
+        // ---------- in-app update ----------
+        @JavascriptInterface
+        public String appVersion() {
+            return BuildConfig.VERSION_NAME;
+        }
+
+        @JavascriptInterface
+        public int appVersionCode() {
+            return BuildConfig.VERSION_CODE;
+        }
+
+        @JavascriptInterface
+        public boolean updateEnabled() {
+            return Updater.enabled();
+        }
+
+        @JavascriptInterface
+        public void checkUpdate() {
+            Updater.check(updateListener);
+        }
+
+        @JavascriptInterface
+        public void startUpdate(String url) {
+            Updater.download(MainActivity.this, url, updateListener);
+        }
+
+        @JavascriptInterface
+        public void installUpdate() {
+            runOnUiThread(MainActivity.this::startInstall);
+        }
+
+        @JavascriptInterface
+        public void openUrl(String url) {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) {
+                }
+            });
         }
     }
 
