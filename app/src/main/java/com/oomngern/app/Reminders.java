@@ -47,7 +47,7 @@ public final class Reminders {
         JSONArray times = st.optJSONArray("times");
         JSONArray enabled = st.optJSONArray("enabled");
         boolean on = enabled == null || enabled.optBoolean(slot, true);
-        if (!on || st.optJSONObject("goal") == null) {
+        if (!on || Store.goals(st).length() == 0) {
             am.cancel(pi);
             return;
         }
@@ -95,16 +95,54 @@ public final class Reminders {
         }
     }
 
+    private static final String[] TIPS = {
+            "อีกแค่ {days} วันก็ถึงเป้า \"{name}\" แล้ว {emoji}",
+            "วันละ {daily} เล็ก ๆ แต่รวมกันได้ {target} นะ 💪",
+            "ออมไปแล้ว {pct}% สู้ต่ออีกนิด! 🚀",
+            "เงินที่ออมวันนี้ คือของขวัญให้ตัวเองในอนาคต 🎁",
+            "ทุกบาทที่ออม พาคุณใกล้ \"{name}\" ขึ้นอีกก้าว ✨",
+            "ทีละนิด ทีละหน่อย เดี๋ยวก็ถึง 🐢",
+            "ไม่ต้องออมเยอะ แค่ออมทุกวันก็พอ 🐷",
+            "หยอดกระปุกวันนี้ อีก {days} วันได้ใช้ของที่อยากได้ 🎯"
+    };
+
+    private static String tip(Store.Progress p) {
+        java.util.List<String> pool = new java.util.ArrayList<>(java.util.Arrays.asList(TIPS));
+        if (p.streak >= 2) pool.add("อย่าให้สถิติออมต่อเนื่อง " + p.streak + " วันขาดนะ 🔥");
+        String t = pool.get(new java.util.Random().nextInt(pool.size()));
+        return t.replace("{days}", String.valueOf(p.daysLeft)).replace("{name}", p.name).replace("{emoji}", p.emoji)
+                .replace("{daily}", Store.baht(p.daily)).replace("{target}", Store.baht(p.target)).replace("{pct}", p.pctSavedText());
+    }
+
     /** Shows the reminder. force=true is used by the test button. */
     public static void show(Context c, int slot, boolean force) {
         JSONObject st = Store.state(c);
-        Store.Progress p = Store.progress(st);
-        if (p == null) return;
-        if (!force) {
-            if (p.remain <= 0) return;
-            if (st.optBoolean("skipIfSaved", true) && p.savedToday) return;
+        java.util.List<Store.Progress> open = Store.openGoals(st);
+        if (open.isEmpty() && !force) return;
+        if (open.isEmpty()) {
+            Store.Progress any = Store.progress(Store.activeGoal(st));
+            if (any == null) return;
+            open.add(any);
         }
+        java.util.List<Store.Progress> todo = new java.util.ArrayList<>();
+        int maxMissed = 0;
+        Store.Progress worst = null;
+        for (Store.Progress p : open) {
+            if (!p.savedToday) {
+                todo.add(p);
+                if (p.missed > maxMissed) {
+                    maxMissed = p.missed;
+                    worst = p;
+                }
+            }
+        }
+        if (!force && st.optBoolean("skipIfSaved", true) && todo.isEmpty()) return;
         ensureChannel(c);
+
+        // main goal for the message: the active one if it still needs saving
+        Store.Progress main = todo.isEmpty() ? open.get(0) : todo.get(0);
+        JSONObject act = Store.activeGoal(st);
+        if (act != null) for (Store.Progress p : todo) if (p.id.equals(act.optString("id"))) main = p;
 
         String[] titles = {
                 "☀️ อรุณสวัสดิ์! อย่าลืมออมเงินวันนี้",
@@ -112,36 +150,54 @@ public final class Reminders {
                 "🌙 ก่อนนอน อย่าลืมออมเงินนะ"
         };
         String title = (slot >= 0 && slot < 3) ? titles[slot] : "🐷 ถึงเวลาออมเงินแล้ว";
-        if (p.remain <= 0) title = "🎉 คุณออมครบเป้าหมายแล้ว!";
-        if (p.savedToday && p.remain > 0) title = "✅ วันนี้ออมแล้ว เก่งมาก!";
-
-        String body = "ออมวันละ " + Store.baht(p.daily) + " เพื่อ \"" + p.name + "\"\n"
-                + "เหลืออีก " + p.pctText() + "% (" + Store.baht(p.remain) + ") • อีก " + p.daysLeft + " วันถึงเป้าหมาย";
-        String shortBody = "เหลืออีก " + p.pctText() + "% • อีก " + p.daysLeft + " วันถึงเป้า";
-
-        Intent open = new Intent(c, MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent openPi = PendingIntent.getActivity(c, 0, open, flags());
+        String text = tip(main);
+        if (todo.isEmpty()) title = "✅ วันนี้ออมครบแล้ว เก่งมาก!";
+        else if (maxMissed >= 3) {
+            title = "😢 ไม่ได้ออมมา " + maxMissed + " วันแล้ว";
+            text = "\"" + worst.name + "\" รออยู่นะ บันทึกย้อนหลังได้ในแอป";
+        }
 
         Notification.Builder b = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(c, CHANNEL)
                 : new Notification.Builder(c);
+        if (open.size() == 1) {
+            Store.Progress p = open.get(0);
+            String body = text + "\n" + p.emoji + " เหลืออีก " + p.pctLeftText() + "% (" + Store.baht(p.remain) + ") • อีก "
+                    + p.daysLeft + " วันถึงเป้าหมาย";
+            b.setContentText("เหลืออีก " + p.pctLeftText() + "% • อีก " + p.daysLeft + " วันถึงเป้า");
+            b.setStyle(new Notification.BigTextStyle().bigText(body));
+        } else {
+            Notification.InboxStyle box = new Notification.InboxStyle();
+            box.addLine(text);
+            for (Store.Progress p : open) {
+                box.addLine(p.emoji + " " + p.name + ": เหลือ " + p.pctLeftText() + "% · อีก " + p.daysLeft + " วัน" + (p.savedToday ? " ✓" : ""));
+            }
+            box.setSummaryText(open.size() + " เป้าหมาย");
+            b.setContentText(text);
+            b.setStyle(box);
+        }
+
+        Intent open1 = new Intent(c, MainActivity.class);
+        open1.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent openPi = PendingIntent.getActivity(c, 0, open1, flags());
+
         b.setSmallIcon(R.drawable.ic_stat_piggy)
                 .setContentTitle(title)
-                .setContentText(shortBody)
-                .setStyle(new Notification.BigTextStyle().bigText(body))
-                .setColor(0xFF12B886)
+                .setColor(Store.themeColor(st))
                 .setAutoCancel(true)
                 .setContentIntent(openPi);
         if (Build.VERSION.SDK_INT < 26) {
             b.setPriority(Notification.PRIORITY_HIGH);
             b.setDefaults(Notification.DEFAULT_ALL);
         }
-        if (!p.savedToday && p.remain > 0) {
+        if (!todo.isEmpty()) {
+            double sum = 0;
+            for (Store.Progress p : todo) sum += p.daily;
             Intent done = new Intent(c, ActionReceiver.class);
             done.setAction(ActionReceiver.ACTION_SAVED);
             PendingIntent donePi = PendingIntent.getBroadcast(c, 200, done, flags());
-            b.addAction(new Notification.Action.Builder((android.graphics.drawable.Icon) null, "✓ ออมแล้ว " + Store.baht(p.daily), donePi).build());
+            String label = todo.size() == 1 ? "✓ ออมแล้ว " + Store.baht(sum) : "✓ ออมครบ " + todo.size() + " เป้า (" + Store.baht(sum) + ")";
+            b.addAction(new Notification.Action.Builder((android.graphics.drawable.Icon) null, label, donePi).build());
         }
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) {

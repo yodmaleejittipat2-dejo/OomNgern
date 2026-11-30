@@ -11,5 +11,6 @@ public class ReminderReceiver extends BroadcastReceiver {
         int slot = intent.getIntExtra(Reminders.EXTRA_SLOT, 0);
         Reminders.scheduleSlot(context, slot);
         Reminders.show(context, slot, false);
+        WidgetProvider.updateAll(context);
     }
 }

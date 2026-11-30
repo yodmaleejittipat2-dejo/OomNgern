@@ -4,165 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ออมเงิน</title>
-<style>
-@font-face{font-family:"NotoThai";src:url(fonts/thai.woff2) format("woff2");font-weight:100 900;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"NotoThai";src:url(fonts/latin.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-:root{
-  --bg:#F3F5FA;--card:#FFFFFF;--ink:#14213D;--muted:#6B7489;--line:#E6E9F2;
-  --g1:#12B886;--g2:#0B8F6C;--gold:#F6B93B;--red:#E5484D;--soft:#E8F7F1;
-  --r:22px;--shadow:0 6px 24px rgba(20,33,61,.07);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"NotoThai",system-ui,sans-serif;font-size:16px}
-body{padding-bottom:92px;min-height:100vh}
-button{font:inherit;border:0;cursor:pointer}
-input{font:inherit}
-.wrap{max-width:520px;margin:0 auto;padding:0 18px}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 8px;max-width:520px;margin:0 auto}
-header h1{font-size:22px;margin:0;font-weight:700}
-header .sub{color:var(--muted);font-size:13px;margin-top:2px}
-.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink)}
-.iconbtn svg{width:22px;height:22px}
-
-.hero{margin-top:12px;border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;
-  background:radial-gradient(120% 140% at 100% 0%,#2FD39F 0%,var(--g1) 40%,var(--g2) 100%);box-shadow:0 14px 34px rgba(11,143,108,.32)}
-.hero:after{content:"";position:absolute;right:-60px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
-.hero .goalname{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
-.hero .emoji{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px}
-.hero .row{display:flex;align-items:center;gap:18px;margin-top:16px;position:relative;z-index:1}
-.ring{position:relative;width:128px;height:128px;flex:none}
-.ring svg{transform:rotate(-90deg)}
-.ring .pct{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring .pct b{font-size:28px;font-weight:800;line-height:1}
-.ring .pct small{display:block;font-size:11px;opacity:.85;margin-top:3px}
-.hero .amt{font-size:13px;opacity:.85}
-.hero .big{font-size:26px;font-weight:800;line-height:1.15}
-.hero .of{font-size:14px;opacity:.9}
-
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.stat{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
-.stat .k{font-size:12.5px;color:var(--muted)}
-.stat .v{font-size:24px;font-weight:800;margin-top:4px}
-.stat .v span{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px}
-.stat .h{font-size:12px;color:var(--muted);margin-top:2px}
-
-.cta{margin-top:16px;width:100%;padding:18px;border-radius:20px;font-size:18px;font-weight:700;color:#fff;
-  background:linear-gradient(135deg,#FFB938,#F59F00);box-shadow:0 10px 24px rgba(245,159,0,.35);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s}
-.cta:active{transform:scale(.98)}
-.cta.done{background:var(--soft);color:var(--g2);box-shadow:none;border:2px dashed #9ADFC6}
-.linkbtn{display:block;margin:10px auto 0;background:none;color:var(--g2);font-weight:600;font-size:14px;padding:6px}
-
-.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-top:14px}
-.card h3{margin:0 0 12px;font-size:16px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.day{aspect-ratio:1;border-radius:12px;background:#F0F2F7;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:600}
-.day.ok{background:var(--g1);color:#fff}
-.day.today{outline:2px solid var(--gold);outline-offset:1px}
-.streak{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;margin-top:12px}
-.streak b{color:var(--ink)}
-
-/* reminders */
-.rem{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.rem:last-of-type{border-bottom:0}
-.rem .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:#FFF5DF;flex:none}
-.rem .t{flex:1}
-.rem .t small{display:block;color:var(--muted);font-size:12.5px}
-.tbox{position:relative;display:inline-block}
-.tbox b{font-size:28px;font-weight:800;letter-spacing:.5px}
-.tbox b em{font-style:normal;font-size:14px;color:var(--muted);margin-left:4px;font-weight:600}
-.tbox input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0}
-.rem.off .tbox,.rem.off .ic{opacity:.35}
-.sw{position:relative;width:52px;height:30px;flex:none}
-.sw input{display:none}
-.sw span{position:absolute;inset:0;border-radius:30px;background:#D5DAE5;transition:.2s}
-.sw span:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:.2s}
-.sw input:checked+span{background:var(--g1)}
-.sw input:checked+span:after{transform:translateX(22px)}
-.opt{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.opt p{margin:0;font-size:14.5px}
-.opt small{display:block;color:var(--muted);font-size:12.5px}
-.btn{width:100%;padding:15px;border-radius:16px;font-weight:700;font-size:16px;background:var(--ink);color:#fff}
-.btn.ghost{background:#EEF1F7;color:var(--ink)}
-.btn.green{background:var(--g1)}
-.btn.danger{background:#FDECEC;color:var(--red)}
-.banner{background:#FFF4E5;border:1px solid #FFD8A8;color:#8A4B00;border-radius:18px;padding:14px;margin-top:14px;font-size:14px}
-.banner button{margin-top:10px;background:#F59F00;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
-
-/* history */
-.hist{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.hist:last-child{border-bottom:0}
-.hist .dot{width:40px;height:40px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--g2);font-weight:800}
-.hist .d{flex:1;font-size:14.5px}
-.hist .d small{display:block;color:var(--muted);font-size:12px}
-.hist .a{font-weight:800;color:var(--g2)}
-.hist .x{background:none;color:#B3B9C8;padding:6px;font-size:18px}
-.empty{color:var(--muted);text-align:center;padding:26px 0;font-size:14px}
-
-/* nav */
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
-  display:flex;justify-content:space-around;padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#9AA2B5;font-size:12px;font-weight:600;padding:6px 18px;border-radius:14px}
-nav button svg{width:24px;height:24px}
-nav button.on{color:var(--g2);background:var(--soft)}
-.page{display:none}.page.on{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* sheet */
-.mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:10;display:none;align-items:flex-end;justify-content:center}
-.mask.on{display:flex}
-.sheet{background:#fff;width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s}
-@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
-.grab{width:44px;height:5px;border-radius:5px;background:#DCE0EA;margin:4px auto 14px}
-.sheet h2{margin:0 0 4px;font-size:21px}
-.sheet .lead{color:var(--muted);margin:0 0 16px;font-size:14px}
-label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin:14px 0 6px}
-.inp{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);font-size:17px;outline:none;background:#FAFBFD;color:var(--ink)}
-.inp:focus{border-color:var(--g1);background:#fff}
-.money{position:relative}.money .inp{padding-right:52px;font-weight:700;font-size:20px}
-.money:after{content:"บาท";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
-.emojis{display:flex;gap:8px;flex-wrap:wrap}
-.emojis button{width:46px;height:46px;border-radius:14px;background:#F2F4F9;font-size:22px}
-.emojis button.on{background:var(--soft);outline:2px solid var(--g1)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chips button{padding:7px 12px;border-radius:30px;background:#F2F4F9;font-size:13.5px;font-weight:600;color:var(--ink)}
-.preview{margin-top:16px;background:var(--soft);border-radius:18px;padding:14px 16px;color:var(--g2);font-size:14.5px;line-height:1.6}
-.preview b{font-size:17px}
-.gap{height:16px}
-
-/* update */
-#updMask{z-index:15}
-.upd-hero{width:74px;height:74px;border-radius:24px;margin:4px auto 12px;display:block;box-shadow:0 10px 24px rgba(11,143,108,.3)}
-.upd-ver{display:inline-block;background:var(--soft);color:var(--g2);font-weight:700;border-radius:30px;padding:4px 12px;font-size:13.5px}
-.upd-notes{background:#F6F8FC;border-radius:16px;padding:14px;margin-top:14px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;max-height:30vh;overflow:auto}
-.upd-notes b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-.bar{height:12px;border-radius:12px;background:#E9EDF4;overflow:hidden;margin-top:16px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),#2FD39F);border-radius:12px;transition:width .2s}
-.upd-status{text-align:center;color:var(--muted);font-size:14px;margin-top:10px;min-height:22px}
-.about{display:flex;align-items:center;gap:12px}
-.about img{width:46px;height:46px;border-radius:14px}
-.about div{flex:1;font-size:14.5px}.about small{display:block;color:var(--muted);font-size:12.5px}
-.about button{background:#EEF1F7;color:var(--ink);font-weight:700;border-radius:12px;padding:10px 12px;font-size:13.5px}
-.newdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:middle}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}
-.toast.on{opacity:1;transform:translateX(-50%)}
-
-/* welcome */
-.welcome{text-align:center;padding:40px 10px 10px}
-.welcome .logo{width:110px;height:110px;margin:0 auto 18px;border-radius:32px;box-shadow:0 14px 30px rgba(11,143,108,.3)}
-.welcome h2{font-size:26px;margin:0 0 8px}
-.welcome p{color:var(--muted);margin:0 0 24px;line-height:1.6}
-.feat{display:flex;gap:12px;text-align:left;align-items:center;background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
-.feat i{font-style:normal;font-size:24px;width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
-.feat div{font-size:14px;color:var(--muted)}.feat b{display:block;color:var(--ink);font-size:15px}
-
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
-.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:3px;animation:fall 2.6s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.donebox{text-align:center;padding:6px 0}
-.donebox .e{font-size:46px}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lock" class="lock">
+  <img src="icon.png" class="lock-logo" alt="">
+  <h2 id="lockTitle">ใส่รหัส PIN</h2>
+  <p id="lockSub" class="lock-sub">เพื่อเข้าใช้แอปออมเงิน</p>
+  <div class="pin-dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
+  <div class="keypad" id="lockPad"></div>
+</div>
 
 <header id="hdr">
   <div><h1 id="hello">ออมเงิน</h1><div class="sub" id="hdate"></div></div>
@@ -172,94 +25,147 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
 </header>
 
 <main class="wrap">
-  <!-- welcome -->
+  <!-- ============ WELCOME ============ -->
   <section id="welcome" class="page">
     <div class="welcome">
       <img class="logo" src="icon.png" alt="">
       <h2>เริ่มออมเงินกันเลย</h2>
       <p>ตั้งเป้าหมาย แล้วให้แอปช่วยเตือน<br>วันละ 3 ครั้ง จะได้ไม่ลืมออม</p>
-      <div class="feat"><i>🎯</i><div><b>ตั้งเป้าหมายเอง</b>กำหนดยอดที่อยากได้ และออมวันละกี่บาท</div></div>
+      <div class="feat"><i>🎯</i><div><b>ตั้งได้หลายเป้าหมาย</b>แต่ละเป้ากำหนดยอดและออมต่อวันเอง</div></div>
       <div class="feat"><i>⏰</i><div><b>เตือน 3 ครั้งต่อวัน</b>เลือกเวลาได้เองทั้ง 3 ครั้ง</div></div>
-      <div class="feat"><i>📊</i><div><b>รู้ว่าเหลืออีกเท่าไร</b>เห็นเปอร์เซ็นต์และจำนวนวันที่เหลือ</div></div>
+      <div class="feat"><i>🏆</i><div><b>สะสมเหรียญรางวัล</b>ยิ่งออมต่อเนื่อง ยิ่งได้รางวัล</div></div>
       <div class="gap"></div>
       <button class="btn green" id="startBtn">ตั้งเป้าหมายแรก</button>
+      <button class="linkbtn" id="welcomeImport">มีไฟล์สำรองข้อมูล? กู้คืนที่นี่</button>
     </div>
   </section>
 
-  <!-- home -->
+  <!-- ============ HOME ============ -->
   <section id="home" class="page">
-    <div class="hero">
-      <div class="goalname"><div class="emoji" id="gEmoji">🎯</div><span id="gName">เป้าหมาย</span></div>
-      <div class="row">
-        <div class="ring">
-          <svg width="128" height="128" viewBox="0 0 128 128">
-            <circle cx="64" cy="64" r="54" stroke="rgba(255,255,255,.22)" stroke-width="13" fill="none"/>
-            <circle id="ringBar" cx="64" cy="64" r="54" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" style="transition:stroke-dashoffset .8s ease"/>
-          </svg>
-          <div class="pct"><div><b id="pctSaved">0%</b><small>ออมแล้ว</small></div></div>
-        </div>
-        <div>
-          <div class="amt">ออมไปแล้ว</div>
-          <div class="big" id="savedAmt">฿0</div>
-          <div class="of">จากเป้า <b id="targetAmt">฿0</b></div>
-        </div>
-      </div>
-    </div>
+    <div class="carousel" id="carousel"></div>
+    <div class="dots" id="dots"></div>
+
+    <div id="missBox"></div>
 
     <div class="stats">
-      <div class="stat"><div class="k">เหลืออีก</div><div class="v" id="pctLeft">100<span>%</span></div><div class="h" id="amtLeft">฿0</div></div>
+      <div class="stat"><div class="k">เหลืออีก</div><div class="v" id="pctLeft">0<span>%</span></div><div class="h" id="amtLeft">-</div></div>
       <div class="stat"><div class="k">อีกกี่วันถึงเป้า</div><div class="v" id="daysLeft">0<span>วัน</span></div><div class="h" id="finishDate">-</div></div>
     </div>
+    <div class="plan" id="planLine"></div>
 
     <div id="doneBox"></div>
-    <button class="cta" id="saveBtn">🐷 ออมแล้ววันนี้ ฿0</button>
-    <button class="linkbtn" id="customBtn">+ ระบุจำนวนเอง / ย้อนหลัง</button>
+    <button class="cta" id="saveBtn">🐷 ออมแล้ววันนี้</button>
+    <button class="linkbtn" id="customBtn">+ ระบุจำนวนเอง / ย้อนหลัง / ถอนเงิน</button>
+
+    <div class="quote" id="quote"></div>
 
     <div class="card">
-      <h3>14 วันล่าสุด</h3>
-      <div class="days" id="days"></div>
-      <div class="streak">🔥 ออมต่อเนื่อง <b id="streak">0 วัน</b></div>
+      <div class="calhead">
+        <button class="mini" id="calPrev" aria-label="เดือนก่อน">‹</button>
+        <h3 id="calTitle">-</h3>
+        <button class="mini" id="calNext" aria-label="เดือนถัดไป">›</button>
+      </div>
+      <div class="calgrid wk"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+      <div class="calgrid" id="cal"></div>
+      <div class="streak">🔥 ออมต่อเนื่อง <b id="streak">0 วัน</b> · สูงสุด <b id="bestStreak">0 วัน</b></div>
     </div>
   </section>
 
-  <!-- reminders -->
-  <section id="remind" class="page">
-    <div id="permBanner"></div>
+  <!-- ============ STATS ============ -->
+  <section id="stats" class="page">
+    <div class="chips sel" id="statGoals"></div>
+    <div class="sgrid" id="statNums"></div>
     <div class="card">
-      <h3>เวลาแจ้งเตือนวันละ 3 ครั้ง</h3>
+      <h3>ยอดสะสมเทียบกับแผน</h3>
+      <div id="lineChart" class="chart"></div>
+      <div class="legend"><span><i class="lg1"></i>ออมจริง</span><span><i class="lg2"></i>ตามแผน</span></div>
+    </div>
+    <div class="card">
+      <h3>ออมรายสัปดาห์ (8 สัปดาห์ล่าสุด)</h3>
+      <div id="barChart" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3>ประวัติ</h3>
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <!-- ============ BADGES ============ -->
+  <section id="badges" class="page">
+    <div class="card badgehead">
+      <div class="bigemoji">🏆</div>
+      <div><b id="badgeCount">0 / 0</b><small>เหรียญรางวัลที่ได้รับ</small></div>
+    </div>
+    <div class="bgrid" id="badgeGrid"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="settings" class="page">
+    <div id="permBanner"></div>
+    <h4 class="sect">⏰ การแจ้งเตือน</h4>
+    <div class="card">
       <div id="remList"></div>
     </div>
     <div class="card">
       <div class="opt">
-        <p>หยุดเตือนเมื่อออมแล้ว<small>ถ้ากด "ออมแล้ววันนี้" จะไม่เตือนซ้ำในวันนั้น</small></p>
+        <p>หยุดเตือนเมื่อออมแล้ว<small>ถ้าออมครบทุกเป้าแล้ว จะไม่เตือนซ้ำในวันนั้น</small></p>
         <label class="sw"><input type="checkbox" id="skipSw"><span></span></label>
       </div>
+      <div class="line"></div>
+      <button class="rowbtn" id="testBtn">🔔 ทดสอบการแจ้งเตือน <span>›</span></button>
     </div>
-    <div class="gap"></div>
-    <button class="btn ghost" id="testBtn">🔔 ทดสอบการแจ้งเตือน</button>
+
+    <h4 class="sect">🎨 หน้าตาแอป</h4>
+    <div class="card">
+      <p class="lbl">ธีมสี</p>
+      <div class="swatches" id="swatches"></div>
+      <div class="line"></div>
+      <p class="lbl">โหมดมืด</p>
+      <div class="seg" id="darkSeg"><button data-v="auto">ตามมือถือ</button><button data-v="light">สว่าง</button><button data-v="dark">มืด</button></div>
+      <div class="line"></div>
+      <p class="lbl">รูปแบบความคืบหน้า</p>
+      <div class="seg" id="styleSeg"><button data-v="piggy">🐷 กระปุกหมู</button><button data-v="ring">⭕ วงแหวน</button></div>
+      <div class="line"></div>
+      <div class="opt">
+        <p>เสียงและการสั่น<small>เสียงเหรียญกริ๊งตอนกดออม</small></p>
+        <label class="sw"><input type="checkbox" id="soundSw"><span></span></label>
+      </div>
+    </div>
+
+    <h4 class="sect">🔒 ความเป็นส่วนตัว</h4>
+    <div class="card">
+      <div class="opt">
+        <p>ล็อกแอปด้วยรหัส PIN<small>ต้องใส่รหัสทุกครั้งที่เปิดแอป</small></p>
+        <label class="sw"><input type="checkbox" id="pinSw"><span></span></label>
+      </div>
+      <div id="pinExtra"></div>
+    </div>
+
+    <h4 class="sect">💾 ข้อมูล</h4>
+    <div class="card">
+      <button class="rowbtn" id="exportBtn">📤 สำรองข้อมูล (บันทึกเป็นไฟล์) <span>›</span></button>
+      <div class="line"></div>
+      <button class="rowbtn" id="importBtn">📥 กู้คืนข้อมูลจากไฟล์ <span>›</span></button>
+      <p class="hint" id="backupHint"></p>
+    </div>
+
+    <h4 class="sect">ℹ️ เกี่ยวกับ</h4>
     <div class="card about">
       <img src="icon.png" alt="">
       <div>แอปออมเงิน<small id="verText">เวอร์ชัน -</small></div>
       <button id="chkUpd">ตรวจสอบอัปเดต</button>
     </div>
   </section>
-
-  <!-- history -->
-  <section id="history" class="page">
-    <div class="card">
-      <h3>ประวัติการออม</h3>
-      <div id="histList"></div>
-    </div>
-  </section>
 </main>
 
 <nav id="nav">
   <button data-p="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>หน้าหลัก</button>
-  <button data-p="remind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>แจ้งเตือน</button>
-  <button data-p="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>ประวัติ</button>
+  <button data-p="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>สถิติ</button>
+  <button data-p="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>รางวัล</button>
+  <button data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>ตั้งค่า</button>
 </nav>
 
-<!-- goal sheet -->
+<!-- ============ SHEETS ============ -->
 <div class="mask" id="goalMask">
   <div class="sheet">
     <div class="grab"></div>
@@ -267,7 +173,16 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
     <p class="lead">กรอกแค่ 3 อย่าง แล้วเริ่มออมได้เลย</p>
     <label class="f">ออมเพื่ออะไร</label>
     <input class="inp" id="fName" maxlength="40" placeholder="เช่น ไปเที่ยวญี่ปุ่น">
-    <div class="emojis" id="emojis" style="margin-top:10px"></div>
+    <div class="emojis" id="emojis"></div>
+    <label class="f">รูปเป้าหมาย (ไม่ใส่ก็ได้)</label>
+    <div class="photo-row">
+      <div class="photo-prev" id="fPhotoPrev">🖼️</div>
+      <div class="photo-btns">
+        <label class="btn ghost small" for="fPhoto">เลือกรูป</label>
+        <button class="btn ghost small" id="fPhotoDel">ลบรูป</button>
+      </div>
+      <input type="file" id="fPhoto" accept="image/*" hidden>
+    </div>
     <label class="f">อยากเก็บให้ได้ทั้งหมด</label>
     <div class="money"><input class="inp" id="fTarget" type="number" inputmode="numeric" min="1" placeholder="10000"></div>
     <div class="chips" data-for="fTarget"><button>5,000</button><button>10,000</button><button>30,000</button><button>100,000</button></div>
@@ -277,322 +192,94 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
     <div class="preview" id="fPreview">กรอกตัวเลขเพื่อดูว่าใช้เวลากี่วัน</div>
     <div class="gap"></div>
     <button class="btn green" id="fSave">บันทึกเป้าหมาย</button>
-    <div class="gap" id="resetGap" style="height:10px"></div>
-    <button class="btn danger" id="fReset">เริ่มเป้าหมายใหม่ (ล้างประวัติ)</button>
-    <div style="height:10px"></div>
+    <div id="fEditBtns">
+      <div class="gap10"></div>
+      <button class="btn ghost" id="fResetLog">ล้างประวัติของเป้านี้ (เริ่มนับใหม่)</button>
+      <div class="gap10"></div>
+      <button class="btn danger" id="fDelete">ลบเป้าหมายนี้</button>
+    </div>
+    <div class="gap10"></div>
     <button class="btn ghost" id="fCancel">ยกเลิก</button>
   </div>
 </div>
 
-<!-- custom amount sheet -->
 <div class="mask" id="amtMask">
   <div class="sheet">
     <div class="grab"></div>
-    <h2>บันทึกการออม</h2>
-    <p class="lead">ใส่จำนวนที่ออมจริง หรือบันทึกย้อนหลังวันที่ลืมกด</p>
+    <h2>บันทึกรายการ</h2>
+    <p class="lead" id="amtGoal">-</p>
+    <div class="seg big" id="amtType"><button data-v="in" class="on">💰 ออมเงิน</button><button data-v="out">💸 ถอนเงิน</button></div>
     <label class="f">จำนวนเงิน</label>
     <div class="money"><input class="inp" id="aAmt" type="number" inputmode="numeric" min="1"></div>
     <label class="f">วันที่</label>
     <input class="inp" id="aDate" type="date">
+    <label class="f">หมายเหตุ (ไม่ใส่ก็ได้)</label>
+    <input class="inp" id="aNote" maxlength="60" placeholder="เช่น ได้โบนัส, จ่ายค่าซ่อมรถ">
+    <p class="hint" id="aHint"></p>
     <div class="gap"></div>
     <button class="btn green" id="aSave">บันทึก</button>
-    <div style="height:10px"></div>
+    <div class="gap10"></div>
     <button class="btn ghost" id="aCancel">ยกเลิก</button>
   </div>
 </div>
 
-<!-- update sheet -->
+<div class="mask" id="pinMask">
+  <div class="sheet center">
+    <div class="grab"></div>
+    <h2 id="pinTitle">ตั้งรหัส PIN 4 หลัก</h2>
+    <p class="lead" id="pinSub">อย่าลืมรหัสนะ ถ้าลืมต้องลบแอปแล้วติดตั้งใหม่</p>
+    <div class="pin-dots dark" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad dark" id="pinPad"></div>
+    <button class="btn ghost" id="pinCancel">ยกเลิก</button>
+  </div>
+</div>
+
+<div class="mask" id="celebMask">
+  <div class="sheet center">
+    <div class="grab"></div>
+    <div class="celeb-emoji" id="celebEmoji">🎉</div>
+    <h2 id="celebTitle">ยินดีด้วย!</h2>
+    <p class="lead" id="celebText"></p>
+    <div id="celebBadges"></div>
+    <div class="gap"></div>
+    <button class="btn green" id="celebShare">📸 แชร์ความสำเร็จ</button>
+    <div class="gap10"></div>
+    <button class="btn ghost" id="celebOk">เยี่ยมไปเลย!</button>
+  </div>
+</div>
+
 <div class="mask" id="updMask">
-  <div class="sheet" style="text-align:center">
+  <div class="sheet center">
     <div class="grab"></div>
     <img class="upd-hero" src="icon.png" alt="">
     <h2>มีเวอร์ชันใหม่! 🎉</h2>
-    <p class="lead" style="margin:6px 0 0"><span class="upd-ver" id="updVer"></span></p>
-    <div class="upd-notes" style="text-align:left"><b>มีอะไรใหม่</b><span id="updNotes"></span></div>
-    <div id="updProg" style="display:none">
-      <div class="bar"><i id="updBar"></i></div>
-    </div>
+    <p class="lead"><span class="upd-ver" id="updVer"></span></p>
+    <div class="upd-notes"><b>มีอะไรใหม่</b><span id="updNotes"></span></div>
+    <div id="updProg" style="display:none"><div class="bar"><i id="updBar"></i></div></div>
     <div class="upd-status" id="updStatus"></div>
     <button class="btn green" id="updGo">อัปเดตเลย</button>
-    <div style="height:10px"></div>
+    <div class="gap10"></div>
     <button class="btn ghost" id="updLater">ไว้ทีหลัง</button>
-    <p style="color:var(--muted);font-size:12.5px;margin:12px 0 0">ข้อมูลการออมทั้งหมดยังอยู่ครบหลังอัปเดต</p>
+    <p class="hint">ข้อมูลการออมทั้งหมดยังอยู่ครบหลังอัปเดต</p>
+  </div>
+</div>
+
+<div class="mask" id="shareMask">
+  <div class="sheet center">
+    <div class="grab"></div>
+    <h2>แชร์ความคืบหน้า</h2>
+    <img id="shareImg" class="share-img" alt="">
+    <div class="gap"></div>
+    <button class="btn green" id="shareGo">แชร์รูปนี้</button>
+    <div class="gap10"></div>
+    <button class="btn ghost" id="shareCancel">ปิด</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
 
-<script>
-(function(){
-const A = window.Android || null;
-const EMO = ["🎯","✈️","📱","🏠","🚗","🎓","💍","🐷","💻","🎁"];
-const DEF = {goal:null,times:["07:30","12:30","20:00"],enabled:[true,true,true],log:{},skipIfSaved:true};
-let S, pickEmoji = "🎯";
-const $ = id => document.getElementById(id);
-
-function load(){
-  let raw = null;
-  try{ raw = A ? A.getState() : localStorage.getItem("oom_state"); }catch(e){}
-  let s = null; try{ s = raw ? JSON.parse(raw) : null; }catch(e){}
-  S = Object.assign({}, DEF, s || {});
-  if(!S.log) S.log = {};
-}
-function save(){
-  const j = JSON.stringify(S);
-  if(A) A.saveState(j); else try{ localStorage.setItem("oom_state", j);}catch(e){}
-}
-
-const pad = n => String(n).padStart(2,"0");
-const key = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const today = () => key(new Date());
-const fromKey = k => { const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d); };
-const baht = n => "฿" + Math.round(n).toLocaleString("th-TH");
-const thDate = (d,o) => d.toLocaleDateString("th-TH", o || {day:"numeric",month:"short",year:"numeric"});
-const fmtPct = p => { const r = Math.round(p*10)/10; return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)); };
-
-function calc(){
-  const g = S.goal; let saved = 0;
-  for(const k in S.log) saved += Number(S.log[k]) || 0;
-  const remain = Math.max(0, g.target - saved);
-  const pctSaved = Math.min(100, saved / g.target * 100);
-  const daysLeft = Math.ceil(remain / g.daily);
-  const savedToday = !!S.log[today()];
-  const fin = new Date(); fin.setDate(fin.getDate() + (savedToday ? daysLeft : Math.max(0, daysLeft - 1)));
-  // streak
-  let st = 0; const d = new Date(); if(!savedToday) d.setDate(d.getDate()-1);
-  while(S.log[key(d)]){ st++; d.setDate(d.getDate()-1); }
-  return {saved, remain, pctSaved, pctLeft: 100 - pctSaved, daysLeft, savedToday, fin, streak: st};
-}
-
-function show(p){
-  document.querySelectorAll(".page").forEach(e => e.classList.toggle("on", e.id === p));
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
-  $("nav").style.display = p === "welcome" ? "none" : "flex";
-  $("editBtn").style.visibility = p === "welcome" ? "hidden" : "visible";
-  if(p === "remind") renderRemind();
-  if(p === "history") renderHist();
-  window.scrollTo(0,0);
-}
-
-function render(){
-  const h = new Date().getHours();
-  $("hello").textContent = h < 12 ? "สวัสดีตอนเช้า ☀️" : h < 17 ? "สวัสดีตอนบ่าย 🌤️" : "สวัสดีตอนเย็น 🌙";
-  $("hdate").textContent = thDate(new Date(), {weekday:"long", day:"numeric", month:"long", year:"numeric"});
-  if(!S.goal){ show("welcome"); return; }
-  const g = S.goal, c = calc();
-  $("gEmoji").textContent = g.emoji || "🎯";
-  $("gName").textContent = g.name || "เป้าหมายของฉัน";
-  $("pctSaved").textContent = fmtPct(c.pctSaved) + "%";
-  $("ringBar").style.strokeDashoffset = 339.3 * (1 - c.pctSaved/100);
-  $("savedAmt").textContent = baht(c.saved);
-  $("targetAmt").textContent = baht(g.target);
-  $("pctLeft").innerHTML = fmtPct(c.pctLeft) + "<span>%</span>";
-  $("amtLeft").textContent = "ยังขาดอีก " + baht(c.remain);
-  $("daysLeft").innerHTML = c.daysLeft + "<span>วัน</span>";
-  $("finishDate").textContent = c.remain > 0 ? "ครบประมาณ " + thDate(c.fin) : "ถึงเป้าแล้ว!";
-  const btn = $("saveBtn");
-  if(c.remain <= 0){
-    $("doneBox").innerHTML = '<div class="card donebox"><div class="e">🎉</div><h3 style="margin:6px 0 4px">ยินดีด้วย! ออมครบเป้าแล้ว</h3><div style="color:var(--muted);font-size:14px">กดปุ่มดินสอด้านบนเพื่อตั้งเป้าหมายใหม่</div></div>';
-    btn.style.display = "none";
-  } else {
-    $("doneBox").innerHTML = ""; btn.style.display = "flex";
-    if(c.savedToday){ btn.classList.add("done"); btn.textContent = "✓ วันนี้ออมแล้ว " + baht(S.log[today()]); }
-    else { btn.classList.remove("done"); btn.textContent = "🐷 ออมแล้ววันนี้ " + baht(g.daily); }
-  }
-  // 14 days
-  let html = ""; const t = today();
-  for(let i = 13; i >= 0; i--){
-    const d = new Date(); d.setDate(d.getDate() - i); const k = key(d);
-    html += '<div class="day' + (S.log[k] ? " ok" : "") + (k === t ? " today" : "") + '">' + d.getDate() + '</div>';
-  }
-  $("days").innerHTML = html;
-  $("streak").textContent = c.streak + " วัน";
-}
-
-/* ---------- reminders ---------- */
-function slotInfo(t){ const h = +t.split(":")[0]; return h < 11 ? ["☀️","ตอนเช้า"] : h < 16 ? ["🌤️","ตอนกลางวัน"] : h < 19 ? ["🌇","ตอนเย็น"] : ["🌙","ตอนค่ำ"]; }
-function renderRemind(){
-  let html = "";
-  for(let i = 0; i < 3; i++){
-    const t = S.times[i], [ic, lb] = slotInfo(t), on = S.enabled[i];
-    html += '<div class="rem' + (on ? "" : " off") + '"><div class="ic">' + ic + '</div><div class="t"><small>ครั้งที่ ' + (i+1) + ' · ' + lb + '</small>' +
-      '<div class="tbox"><b>' + t + '<em>น. ✎</em></b><input type="time" data-i="' + i + '" value="' + t + '"></div></div>' +
-      '<label class="sw"><input type="checkbox" data-sw="' + i + '"' + (on ? " checked" : "") + '><span></span></label></div>';
-  }
-  $("remList").innerHTML = html;
-  $("skipSw").checked = !!S.skipIfSaved;
-  $("remList").querySelectorAll("input[type=time]").forEach(el => el.onclick = () => { try{ el.showPicker(); }catch(e){} });
-  $("remList").querySelectorAll("input[type=time]").forEach(el => el.onchange = () => {
-    if(!el.value) return; S.times[+el.dataset.i] = el.value; save(); renderRemind(); toast("ตั้งเวลาครั้งที่ " + (+el.dataset.i+1) + " เป็น " + el.value + " น.");
-  });
-  $("remList").querySelectorAll("input[data-sw]").forEach(el => el.onchange = () => {
-    S.enabled[+el.dataset.sw] = el.checked; save(); renderRemind(); toast(el.checked ? "เปิดการแจ้งเตือนแล้ว" : "ปิดการแจ้งเตือนแล้ว");
-  });
-  let b = "";
-  if(A && !A.hasNotificationPermission()) b = '<div class="banner">⚠️ แอปยังไม่ได้รับอนุญาตให้แจ้งเตือน<br><button id="permBtn">อนุญาตการแจ้งเตือน</button></div>';
-  else if(A && !A.canExactAlarm()) b = '<div class="banner">⏱️ เปิดสิทธิ์ "การปลุกและการแจ้งเตือน" เพื่อให้เตือนตรงเวลา<br><button id="exactBtn">ไปที่การตั้งค่า</button></div>';
-  $("permBanner").innerHTML = b;
-  if($("permBtn")) $("permBtn").onclick = () => A.requestNotificationPermission();
-  if($("exactBtn")) $("exactBtn").onclick = () => A.openExactAlarmSettings();
-}
-$("skipSw").onchange = e => { S.skipIfSaved = e.target.checked; save(); };
-$("testBtn").onclick = () => { if(A) A.testNotification(); else toast("ทดสอบได้เมื่อติดตั้งบนมือถือ"); };
-
-/* ---------- history ---------- */
-function renderHist(){
-  const ks = Object.keys(S.log).sort().reverse();
-  if(!ks.length){ $("histList").innerHTML = '<div class="empty">ยังไม่มีประวัติ<br>กด "ออมแล้ววันนี้" ที่หน้าหลักได้เลย</div>'; return; }
-  $("histList").innerHTML = ks.map(k => { const d = fromKey(k);
-    return '<div class="hist"><div class="dot">' + d.getDate() + '</div><div class="d">' + thDate(d, {weekday:"long"}) +
-    '<small>' + thDate(d) + '</small></div><div class="a">+' + baht(S.log[k]) + '</div><button class="x" data-k="' + k + '" aria-label="ลบ">✕</button></div>'; }).join("");
-  $("histList").querySelectorAll(".x").forEach(b => b.onclick = () => {
-    if(confirm("ลบรายการวันที่ " + thDate(fromKey(b.dataset.k)) + " ?")){ delete S.log[b.dataset.k]; save(); renderHist(); render(); }
-  });
-}
-
-/* ---------- save today ---------- */
-$("saveBtn").onclick = () => {
-  const t = today();
-  if(S.log[t]){
-    if(confirm("ยกเลิกการออมของวันนี้?")){ delete S.log[t]; save(); render(); toast("ยกเลิกแล้ว"); }
-    return;
-  }
-  S.log[t] = S.goal.daily; save(); render();
-  if(calc().remain <= 0) confetti(); else toast("เก่งมาก! ออมเพิ่ม " + baht(S.goal.daily) + " 🎉");
-};
-$("customBtn").onclick = () => { $("aAmt").value = S.goal.daily; $("aDate").value = today(); $("aDate").max = today(); $("amtMask").classList.add("on"); };
-$("aCancel").onclick = () => $("amtMask").classList.remove("on");
-$("aSave").onclick = () => {
-  const v = Math.round(Number($("aAmt").value)), d = $("aDate").value;
-  if(!(v > 0)){ toast("กรุณาใส่จำนวนเงิน"); return; }
-  if(!d || d > today()){ toast("เลือกวันที่ไม่ถูกต้อง"); return; }
-  S.log[d] = (Number(S.log[d]) || 0) + v; save(); $("amtMask").classList.remove("on"); render();
-  if(calc().remain <= 0) confetti(); else toast("บันทึก " + baht(v) + " แล้ว");
-};
-
-/* ---------- goal sheet ---------- */
-function openGoal(){
-  const g = S.goal;
-  $("goalTitle").textContent = g ? "แก้ไขเป้าหมาย" : "ตั้งเป้าหมาย";
-  $("fName").value = g ? g.name : ""; $("fTarget").value = g ? g.target : ""; $("fDaily").value = g ? g.daily : "";
-  pickEmoji = g ? (g.emoji || "🎯") : "🎯"; drawEmoji(); preview();
-  $("fReset").style.display = g ? "block" : "none"; $("resetGap").style.display = g ? "block" : "none";
-  $("fCancel").style.display = g ? "block" : "none";
-  $("goalMask").classList.add("on");
-}
-function drawEmoji(){
-  $("emojis").innerHTML = EMO.map(e => '<button class="' + (e === pickEmoji ? "on" : "") + '">' + e + '</button>').join("");
-  $("emojis").querySelectorAll("button").forEach(b => b.onclick = () => { pickEmoji = b.textContent; drawEmoji(); });
-}
-function preview(){
-  const t = Number($("fTarget").value), d = Number($("fDaily").value);
-  if(!(t > 0 && d > 0)){ $("fPreview").innerHTML = "กรอกตัวเลขเพื่อดูว่าใช้เวลากี่วัน"; return; }
-  let saved = 0; if(S.goal) for(const k in S.log) saved += Number(S.log[k]) || 0;
-  const days = Math.ceil(Math.max(0, t - saved) / d), f = new Date(); f.setDate(f.getDate() + Math.max(0, days - 1));
-  const m = days >= 60 ? " (ประมาณ " + (days/30).toFixed(1).replace(".0","") + " เดือน)" : "";
-  $("fPreview").innerHTML = "ใช้เวลา <b>" + days.toLocaleString("th-TH") + " วัน</b>" + m + "<br>จะครบเป้าประมาณ <b>" + thDate(f) + "</b>";
-}
-["fTarget","fDaily"].forEach(id => $(id).oninput = preview);
-document.querySelectorAll(".chips").forEach(c => c.querySelectorAll("button").forEach(b => b.onclick = () => {
-  $(c.dataset.for).value = b.textContent.replace(/,/g,""); preview();
-}));
-$("fCancel").onclick = () => $("goalMask").classList.remove("on");
-$("fSave").onclick = () => {
-  const name = $("fName").value.trim() || "เป้าหมายของฉัน", t = Math.round(Number($("fTarget").value)), d = Math.round(Number($("fDaily").value));
-  if(!(t > 0)){ toast("กรุณาใส่ยอดเป้าหมาย"); return; }
-  if(!(d > 0)){ toast("กรุณาใส่จำนวนที่จะออมต่อวัน"); return; }
-  if(d > t){ toast("ออมต่อวันต้องไม่เกินยอดเป้าหมาย"); return; }
-  const isNew = !S.goal;
-  S.goal = {name, target: t, daily: d, emoji: pickEmoji, start: S.goal ? S.goal.start : today()};
-  save(); $("goalMask").classList.remove("on"); show("home"); render();
-  toast(isNew ? "ตั้งเป้าหมายแล้ว เริ่มออมกันเลย!" : "บันทึกการแก้ไขแล้ว");
-  if(isNew && A && !A.hasNotificationPermission()) A.requestNotificationPermission();
-};
-$("fReset").onclick = () => {
-  if(!confirm("ล้างเป้าหมายและประวัติทั้งหมด แล้วเริ่มใหม่?")) return;
-  S.goal = null; S.log = {}; save(); $("goalMask").classList.remove("on"); render(); openGoal();
-};
-$("startBtn").onclick = openGoal;
-$("editBtn").onclick = openGoal;
-document.querySelectorAll(".mask").forEach(m => m.addEventListener("click", e => { if(e.target === m && S.goal) m.classList.remove("on"); }));
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.p));
-
-/* ---------- misc ---------- */
-let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
-function confetti(){
-  const c = document.createElement("div"); c.className = "confetti"; const col = ["#12B886","#F6B93B","#4DABF7","#F783AC","#FFD43B"];
-  for(let i = 0; i < 70; i++){ const p = document.createElement("i"); p.style.left = Math.random()*100 + "vw"; p.style.background = col[i%5];
-    p.style.animationDelay = Math.random()*0.8 + "s"; p.style.animationDuration = 2 + Math.random()*1.5 + "s"; c.appendChild(p); }
-  document.body.appendChild(c); setTimeout(() => c.remove(), 4500); toast("🎉 ยินดีด้วย! ครบเป้าหมายแล้ว");
-}
-// called from Android when app comes back to foreground / back button
-window.onNativeResume = () => { load(); render(); if(document.querySelector("#remind.on")) renderRemind(); if(document.querySelector("#history.on")) renderHist(); };
-/* ---------- in-app update ---------- */
-let UPD = null, updManual = false;
-function updEnabled(){ try{ return !!(A && A.updateEnabled()); }catch(e){ return false; } }
-function showVersion(){
-  let v = "-"; try{ if(A) v = A.appVersion(); }catch(e){}
-  $("verText").innerHTML = "เวอร์ชัน " + v + (UPD ? '<span class="newdot"></span>มีอัปเดต' : "");
-}
-function checkUpdate(manual){
-  if(!updEnabled()){ if(manual) toast(A ? "แอปนี้ไม่ได้ build จาก GitHub จึงอัปเดตอัตโนมัติไม่ได้" : "ตรวจอัปเดตได้เมื่อติดตั้งบนมือถือ"); return; }
-  updManual = manual; if(manual) toast("กำลังตรวจสอบ...");
-  A.checkUpdate();
-}
-window.onUpdateInfo = info => {
-  if(info.status === "available"){
-    UPD = info; showVersion();
-    const snooze = S.updLater && S.updLater.code === info.code && Date.now() < S.updLater.until;
-    if(updManual || !snooze) openUpdate();
-  } else if(updManual){
-    toast(info.status === "latest" ? "✓ ใช้เวอร์ชันล่าสุดอยู่แล้ว" : (info.message || "ตรวจสอบไม่สำเร็จ"));
-  }
-  updManual = false;
-};
-function openUpdate(){
-  $("updVer").textContent = UPD.version + (UPD.size ? " · " + (UPD.size/1048576).toFixed(1) + " MB" : "");
-  $("updNotes").textContent = (UPD.notes || "ปรับปรุงแอปให้ดีขึ้น").trim();
-  $("updProg").style.display = "none"; $("updBar").style.width = "0";
-  $("updStatus").textContent = ""; $("updGo").disabled = false; $("updGo").textContent = "อัปเดตเลย";
-  $("updLater").style.display = "block";
-  $("updMask").classList.add("on");
-}
-$("updGo").onclick = () => {
-  if(!UPD) return;
-  if($("updGo").dataset.mode === "install"){ A.installUpdate(); return; }
-  $("updGo").disabled = true; $("updGo").textContent = "กำลังดาวน์โหลด...";
-  $("updProg").style.display = "block"; $("updStatus").textContent = "กำลังดาวน์โหลด 0%";
-  A.startUpdate(UPD.url);
-};
-$("updLater").onclick = () => {
-  if(UPD){ S.updLater = {code: UPD.code, until: Date.now() + 24*3600*1000}; save(); }
-  $("updMask").classList.remove("on");
-};
-window.onUpdateProgress = p => { $("updBar").style.width = p + "%"; $("updStatus").textContent = "กำลังดาวน์โหลด " + p + "%"; };
-window.onUpdateStage = st => {
-  const go = $("updGo");
-  go.disabled = false; go.dataset.mode = "install"; $("updBar").style.width = "100%";
-  if(st === "permission") $("updStatus").textContent = 'เปิด "อนุญาตจากแหล่งนี้" แล้วกดย้อนกลับมาที่แอป';
-  if(st === "denied"){ $("updStatus").textContent = "ต้องอนุญาตก่อนจึงจะติดตั้งได้"; go.textContent = "ลองอีกครั้ง"; }
-  if(st === "installing"){ $("updStatus").textContent = "กด \"อัปเดต\" ในหน้าต่างที่เด้งขึ้นมา"; go.textContent = "ติดตั้งอัปเดต"; }
-};
-window.onUpdateError = msg => {
-  $("updStatus").innerHTML = msg + (UPD && UPD.page ? '<br><a href="#" id="updWeb" style="color:var(--g2);font-weight:700">ดาวน์โหลดผ่านเบราว์เซอร์แทน</a>' : "");
-  $("updGo").disabled = false; $("updGo").textContent = "ลองอีกครั้ง"; delete $("updGo").dataset.mode;
-  if($("updWeb")) $("updWeb").onclick = e => { e.preventDefault(); A.openUrl(UPD.page); };
-};
-$("chkUpd").onclick = () => { if(UPD) openUpdate(); else checkUpdate(true); };
-
-window.onNativeBack = () => {
-  const m = document.querySelector(".mask.on");
-  if(m && S.goal){ m.classList.remove("on"); return true; }
-  if(S.goal && !document.querySelector("#home.on")){ show("home"); return true; }
-  return false;
-};
-
-load(); render(); if(S.goal) show("home");
-showVersion(); setTimeout(() => checkUpdate(false), 1500);
-})();
-</script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
 </body>
 </html>

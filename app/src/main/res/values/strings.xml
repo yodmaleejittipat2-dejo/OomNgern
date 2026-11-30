@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ออมเงิน</string>
+    <string name="widget_desc">ดูความคืบหน้าและกดออมได้จากหน้าจอหลัก</string>
 </resources>
